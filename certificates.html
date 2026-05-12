@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Certificates | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="certificates.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation (if any) -->
+    <nav class="cert-nav">
+        <a href="index.html#certifications" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+        <h1>My Certificates</h1>
+    </nav>
+
+    <!-- Certificates Gallery -->
+    <main class="certificates-gallery-page">
+        <div class="container">
+            <div class="gallery-header">
+                <h2>My Professional Certifications</h2>
+                <p>Click on any certificate to view it in full size</p>
+            </div>
+           
+            <div class="certificates-grid">
+                <!-- Certificate 1 -->
+                <div class="certificate-card" onclick="openCertificate(1)">
+                    <div class="cert-thumbnail">
+                        <img src="ibm datathon.jpg" alt="IBM Z Datathon Certificate">
+                        <div class="cert-overlay">
+                            <i class="fas fa-expand"></i>
+                            <span>Click to View</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>IBM Z Datathon</h3>
+                        <p class="cert-meta">IBM • 2024</p>
+                        <p class="cert-desc">Data analysis and problem-solving using IBM Z platform</p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 2 -->
+                <div class="certificate-card" onclick="openCertificate(2)">
+                    <div class="cert-thumbnail">
+                        <img src="reaal world gemini.png" alt="Google AI Certificate">
+                        <div class="cert-overlay">
+                            <i class="fas fa-expand"></i>
+                            <span>Click to View</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Gemini & Imagen AI</h3>
+                        <p class="cert-meta">Google Cloud • 2024</p>
+                        <p class="cert-desc">Building AI applications with Gemini and Imagen models</p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 3 -->
+                <div class="certificate-card" onclick="openCertificate(3)">
+                    <div class="cert-thumbnail">
+                        <img src="BACKEND.png" alt="Back-End Development Certificate">
+                        <div class="cert-overlay">
+                            <i class="fas fa-expand"></i>
+                            <span>Click to View</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Back-End Development</h3>
+                        <p class="cert-meta">Node.js & Express</p>
+                        <p class="cert-desc">Server-side development with Node.js and Express framework</p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 4 -->
+                <div class="certificate-card" onclick="openCertificate(4)">
+                    <div class="cert-thumbnail">
+                        <img src="prompt.png" alt="Prompt Design Certificate">
+                        <div class="cert-overlay">
+                            <i class="fas fa-expand"></i>
+                            <span>Click to View</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Prompt Design</h3>
+                        <p class="cert-meta">Vertex AI • 2024</p>
+                        <p class="cert-desc">Advanced prompt engineering for AI models</p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 5 -->
+                <div class="certificate-card" onclick="openCertificate(5)">
+                    <div class="cert-thumbnail">
+                        <img src="python.jpg" alt="Infosys Springboard Certificate">
+                        <div class="cert-overlay">
+                            <i class="fas fa-expand"></i>
+                            <span>Click to View</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Infosys Springboard</h3>
+                        <p class="cert-meta">Infosys • 2024</p>
+                        <p class="cert-desc">python for Data science </p>
+                    </div>
+                </div>
+                 <!-- Certificate 6 -->
+                <div class="certificate-card" onclick="openCertificate(5)">
+                    <div class="cert-thumbnail">
+                        <img src="ml.jpg" alt="Infosys Springboard Certificate">
+                        <div class="cert-overlay">
+                            <i class="fas fa-expand"></i>
+                            <span>Click to View</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Infosys Springboard</h3>
+                        <p class="cert-meta">Infosys • 2024</p>
+                        <p class="cert-desc">Explore Machine Learning using python</p>
+                    </div>
+                </div>
+                 <div class="certificate-card" onclick="openCertificate(5)">
+                    <div class="cert-thumbnail">
+                        <img src="Guvi.png" alt="Guvi Certificate">
+                        <div class="cert-overlay">
+                            <i class="fas fa-expand"></i>
+                            <span>Click to View</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3>Guvi Certificate</h3>
+                        <p class="cert-meta">Guvi • 2025</p>
+                        <p class="cert-desc"> FigJam Essentials for Everyday Use</p>
+                    </div>
+                </div>
+            </div>
+                
+                <!-- Add more certificates as needed -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Certificate Lightbox Modal -->
+    <div id="certificateModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCertificate()">&times;</span>
+            
+            <div class="modal-nav">
+                <button class="nav-btn prev" onclick="prevCertificate()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="certificate-fullview">
+                    <img id="fullCertificateImage" src="" alt="Certificate Full View">
+                    <div class="certificate-details">
+                        <h3 id="certTitle"></h3>
+                        <p id="certIssuer"></p>
+                        <p id="certDescription"></p>
+                        <p id="certDate"></p>
+                    </div>
+                </div>
+                
+                <button class="nav-btn next" onclick="nextCertificate()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="action-btn" onclick="downloadCertificate()">
+                    <i class="fas fa-download"></i> Download
+                </button>
+                <button class="action-btn" onclick="shareCertificate()">
+                    <i class="fas fa-share"></i> Share
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="certificates.js"></script>
+</body>
+</html>

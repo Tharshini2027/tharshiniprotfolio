@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/UX Design Projects</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6584;
+            --secondary-color: #6c63ff;
+            --dark-color: #2a2d3e;
+            --light-color: #f8f9fa;
+            --gradient-pink: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-purple: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --gradient-blue: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-orange: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-green: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --card-bg: #ffffff;
+            --border-color: #eaeaea;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9ff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 40px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: #e05574;
+            transform: translateX(-5px);
+        }
+
+        .page-title {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0 60px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .project-image i {
+            font-size: 48px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+            color: var(--dark-color);
+        }
+
+        .project-content p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .project-tech span {
+            background: #f0f2f5;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: #e05574;
+            border-color: #e05574;
+        }
+
+        /* Video Page Link */
+        .video-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .video-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 30px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            
+            .project-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 26px;
+            }
+            
+            .page-subtitle {
+                font-size: 16px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Main
+            </a>
+            <h1 class="page-title">UI/UX Design Projects</h1>
+            <p class="page-subtitle">Designs, prototypes, and video demonstrations of my creative work</p>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-image" style="background: var(--gradient-pink);">
+                    <div class="project-badge">UI/UX Design</div>
+                    <i class="fas fa-female"></i>
+                </div>
+                <div class="project-content">
+                    <h3>Women Empowerment App</h3>
+                    <p>Complete advertising design for women empowerment with user flows, wireframes, and high-fidelity prototypes.</p>
+                    <div class="project-tech">
+                        <span>Figma</span>
+                        <span>Prototyping</span>
+                        <span>User Research</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://www.figma.com/proto/2L7OcwhqesNRdJ0d5K4unZ/Untitled?node-id=1-30&starting-point-node-id=1%3A2&t=xn8XGiRmamy36G4G-1" class="btn btn-small btn-primary">
+                            <i class="fab fa-figma"></i> View Design
+                        </a>
+                        <a href="video-player.html?video=women-empowerment" target="_blank" class="btn btn-small btn-outline">
+                            <i class="fas fa-play-circle"></i> Watch Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-image" style="background: var(--gradient-purple);">
+                    <div class="project-badge">UI/UX Design</div>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="project-content">
+                    <h3>WhatsApp Clone App</h3>
+                    <p>UI/UX design for a WhatsApp clone for practicing layouts and user experience.</p>
+                    <div class="project-tech">
+                        <span>Figma</span>
+                        <span>Wireframing</span>
+                        <span>User Testing</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://www.figma.com/proto/u78T7RMMHaYkyfOK5m3V8q/whatsapp-clone?node-id=1-3&p=f&t=phmGlVezumlSIq59-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3" class="btn btn-small btn-primary">
+                            <i class="fas fa-palette"></i> UI Kit
+                        </a>
+                        <a href="video-player.html?video=whatsapp-clone" target="_blank" class="btn btn-small btn-outline">
+                            <i class="fas fa-play-circle"></i> Watch Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-image" style="background: var(--gradient-blue);">
+                    <div class="project-badge">UI/UX Design</div>
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="project-content">
+                    <h3>KuralThozhan</h3>
+                    <p>UI/UX design for application for Tamil farmers with AI voice assistant features.</p>
+                    <div class="project-tech">
+                        <span>Figma</span>
+                        <span>Wireframing</span>
+                        <span>User Testing</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://www.figma.com/proto/JuR64SGhJ7Ll8e1uQzdNq5/kuralthozhan?node-id=274-180&starting-point-node-id=1%3A2&t=j5q9LWEMhTI2WtpE-1" class="btn btn-small btn-primary">
+                            <i class="fas fa-palette"></i> UI Kit
+                        </a>
+                        <a href="video-player.html?video=kural-thozhan" target="_blank" class="btn btn-small btn-outline">
+                            <i class="fas fa-play-circle"></i> Watch Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 4 -->
+            <div class="project-card">
+                <div class="project-image" style="background: var(--gradient-orange);">
+                    <div class="project-badge">UI/UX Design</div>
+                    <i class="fas fa-ice-cream"></i>
+                </div>
+                <div class="project-content">
+                    <h3>Ice Cream AD Design</h3>
+                    <p>Basic design in Canva with animations and transitions for promotional content.</p>
+                    <div class="project-tech">
+                        <span>Canva</span>
+                        <span>Transitions</span>
+                        <span>Animation</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://www.canva.com/design/DAGivmYqvm0/Ccz3H3XavUSFd4pNiDEYog/view?utm_content=DAGivmYqvm0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9714c75e4d" class="btn btn-small btn-primary">
+                            <i class="fas fa-palette"></i> View Design
+                        </a>
+                        <a href="video-player.html?video=icecream-ad" target="_blank" class="btn btn-small btn-outline">
+                            <i class="fas fa-play-circle"></i> Watch Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 5 -->
+            <div class="project-card">
+                <div class="project-image" style="background: var(--gradient-pink);">
+                    <div class="project-badge">Logo Design</div>
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="project-content">
+                    <h3>Women Empowerment Logo</h3>
+                    <p>A logo that represents women's strength, power and safety through symbolic design.</p>
+                    <div class="project-tech">
+                        <span>Canva</span>
+                        <span>Color Theory</span>
+                        <span>Symbolism</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://www.canva.com/design/DAG5f2zsH9I/blc-j_hJb7Wa5WyXUKco7w/view?utm_content=DAG5f2zsH9I&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h2f45d44618" class="btn btn-small btn-primary">
+                            <i class="fas fa-palette"></i> See Logo
+                        </a>
+                        <a href="video-player.html?video=women-logo" target="_blank" class="btn btn-small btn-outline">
+                            <i class="fas fa-play-circle"></i> Watch Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 6 -->
+            <div class="project-card">
+                <div class="project-image" style="background: var(--gradient-green);">
+                    <div class="project-badge">Logo Design</div>
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="project-content">
+                    <h3>Circuit Breakers Logo - SIH</h3>
+                    <p>A logo that shows technical strength and relates to the team goal for Smart India Hackathon.</p>
+                    <div class="project-tech">
+                        <span>Canva</span>
+                        <span>Color Theory</span>
+                        <span>Technical Design</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://www.canva.com/design/DAG5f2zsH9I/blc-j_hJb7Wa5WyXUKco7w/view?utm_content=DAG5f2zsH9I&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h2f45d44618" class="btn btn-small btn-primary">
+                            <i class="fas fa-palette"></i> See Logo
+                        </a>
+                        <a href="video-player.html?video=circuit-breakers" target="_blank" class="btn btn-small btn-outline">
+                            <i class="fas fa-play-circle"></i> Watch Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 7 -->
+            <div class="project-card">
+                <div class="project-image" style="background: var(--gradient-purple);">
+                    <div class="project-badge">Logo Design</div>
+                    <i class="fas fa-microphone-alt"></i>
+                </div>
+                <div class="project-content">
+                    <h3>KuralThozhan Logo</h3>
+                    <p>A logo that represents AI Voice assistant for Tamil Farmers with cultural elements.</p>
+                    <div class="project-tech">
+                        <span>Canva</span>
+                        <span>Color Theory</span>
+                        <span>Cultural Design</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://www.canva.com/design/DAG7YEIX3wc/_fQgwmx8fxA7co5_4GsJEQ/view?utm_content=DAG7YEIX3wc&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h57aa63b0c0" class="btn btn-small btn-primary">
+                            <i class="fas fa-palette"></i> See Logo
+                        </a>
+                        <a href="video-player.html?video=kural-logo" target="_blank" class="btn btn-small btn-outline">
+                            <i class="fas fa-play-circle"></i> Watch Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
